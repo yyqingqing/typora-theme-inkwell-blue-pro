@@ -80,7 +80,7 @@ int main() {
 
 | 主题名称 | 模式 | 正文背景 | 代码块背景 | 注释色值 |
 | :--- | :--- | :--- | :--- | :--- |
-| Inkwell Blue Pro | 护眼亮色 | `#f3f6f8` | `#e9eff4` | `#4f6274` |
+| Inkwell Blue Pro | 护眼亮色 | `#f8f8f6` | `#f3f4f5` | `#54636f` |
 | Inkwell Blue Dark | 柔和暗黑 | `#1c222b` | `#151a22` | `#869db3` |
 | 原版 Inkwell Blue | 纯白亮色 | `#ffffff` | `#f7fafc` | `#7f8c98` |
 

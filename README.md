@@ -6,13 +6,13 @@
 
 | 主题名称 | CSS 文件 | 风格定位 | 正文背景 | 代码块背景 | 注释色值 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Inkwell Blue Pro** | `inkwell-blue-pro.css` | 柔和冷雾护眼亮色 | `#f3f6f8` | `#e9eff4` | `#4f6274` |
+| **Inkwell Blue Pro** | `inkwell-blue-pro.css` | 通透柔和护眼纸白 | `#f8f8f6` | `#f3f4f5` | `#54636f` |
 | **Inkwell Blue Dark** | `inkwell-blue-dark.css` | 柔和深墨蓝暗黑 | `#1c222b` | `#151a22` | `#869db3` |
 
 ## 主要改进
 
 - **护眼亮暗双主题**：
-  - `Inkwell Blue Pro` 将纯白背景调整为低眩光冷雾纸色（`#f3f6f8`），保留 Inkwell Blue 清透蓝灰层次；打印与导出 PDF 时自动恢复纯白纸底。
+  - `Inkwell Blue Pro` 将纯白背景调整为通透低眩光自然纸白（`#f8f8f6`），去除了冷蓝灰雾感，同时保留 Inkwell Blue 清爽的蓝色点缀；打印与导出 PDF 时自动恢复纯白纸底。
   - `Inkwell Blue Dark` 采用柔和深墨蓝底色（`#1c222b`），完整适配正文、侧边栏、大纲、标题栏、右键菜单、快捷键搜索、弹窗、源码模式、表格、引用块、数学公式及 Mermaid 暗色图表。
 - **修复代码块视觉干扰**：
   - 精确限定 `<pre>` 样式作用域，消除 CodeMirror 每行 `<pre class="CodeMirror-line">` 出现多余边框与阴影造成的横线「眼晕」问题，代码块恢复平滑整洁的单一画布。

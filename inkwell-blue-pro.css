@@ -9,10 +9,11 @@
  * - JetBrains Mono (https://github.com/JetBrains/JetBrainsMono, SIL Open Font License 1.1)
  *
  * Key enhancements:
- * 1. Eye-friendly soft mist-paper background (#f3f6f8) replacing glaring pure white.
+ * 1. Eye-friendly crisp warm-neutral paper background (#f8f8f6) replacing glaring pure white
+ *    without bluish haze.
  * 2. Fixed CodeMirror per-line <pre> border/shadow artifact causing visual dizziness.
  * 3. Fixed CJK fallback in code blocks (Noto Sans SC / Microsoft YaHei UI instead of SimSun)
- *    and upgraded comments to upright, high-contrast slate-blue (#4f6274).
+ *    and upgraded comments to upright, high-contrast slate (#54636f).
  */
 
 @font-face {
@@ -27,46 +28,46 @@
 
 :root {
     /* ===== Typora UI Variables ===== */
-    --bg-color: #f3f6f8;
-    --side-bar-bg-color: #eaf0f4;
-    --text-color: #2f3b46;
-    --control-text-color: #4b5a68;
+    --bg-color: #f8f8f6;
+    --side-bar-bg-color: #f2f2ef;
+    --text-color: #2d3741;
+    --control-text-color: #4f5b66;
     --control-text-hover-color: #16202e;
-    --item-hover-bg-color: #dfe8f0;
+    --item-hover-bg-color: #e8e9e6;
     --item-hover-text-color: #16202e;
-    --active-file-bg-color: #dce7f2;
-    --active-file-text-color: #1d4e89;
+    --active-file-bg-color: #e4edf6;
+    --active-file-text-color: #1d558f;
     --active-file-border-color: #3b82c4;
     --primary-color: #3b82c4;
-    --select-text-bg-color: #cce0f5;
+    --select-text-bg-color: #d2e4f7;
     --search-select-bg-color: #f59e0b;
-    --window-border: 1px solid #d5dfe8;
-    --rawblock-edit-panel-bd: #e5ecf2;
+    --window-border: 1px solid #e2e4e6;
+    --rawblock-edit-panel-bd: #f0f1f2;
 
     /* ===== Color System ===== */
-    --heading-color: #16202e;
-    --heading-secondary: #243547;
+    --heading-color: #1a2332;
+    --heading-secondary: #263545;
     --link-color: #2f74b5;
     --link-hover: #1d5791;
-    --border-color: #d5dfe8;
-    --border-light: #e2eaf1;
-    --code-bg: #e9eff4;
-    --code-header-bg: #dfe8f0;
-    --code-inline-bg: #e4ecf3;
-    --code-text: #b82248;
-    --blockquote-bg: #ebf1f6;
-    --blockquote-border: #6b8cae;
-    --blockquote-text: #475868;
-    --table-header-bg: #e3ebf2;
-    --table-odd-bg: #f7f9fb;
-    --table-stripe-bg: #ebf1f6;
-    --table-hover-bg: #dde8f1;
-    --table-border: #8fa3b5;
-    --mark-bg: #f8ebc2;
-    --selection-bg: #cce0f5;
-    --meta-color: #6c7d8e;
-    --hr-color: #c5d1dc;
-    --shadow-light: rgba(38, 61, 77, 0.05);
+    --border-color: #e2e5e9;
+    --border-light: #eceef1;
+    --code-bg: #f3f4f5;
+    --code-header-bg: #eceef0;
+    --code-inline-bg: #eff1f3;
+    --code-text: #c2254c;
+    --blockquote-bg: #f3f4f5;
+    --blockquote-border: #6089b5;
+    --blockquote-text: #4a5662;
+    --table-header-bg: #eff1f3;
+    --table-odd-bg: #fcfcfb;
+    --table-stripe-bg: #f4f5f6;
+    --table-hover-bg: #eaeef2;
+    --table-border: #b8c2cc;
+    --mark-bg: #fbf0c4;
+    --selection-bg: #d2e4f7;
+    --meta-color: #707d8a;
+    --hr-color: #d3d8de;
+    --shadow-light: rgba(24, 34, 48, 0.04);
 
     /* ===== Typography ===== */
     /* 英文/数字优先等宽编程字体；中文清晰回退到系统黑体，避免代码注释掉回宋体 */
@@ -284,9 +285,9 @@ pre:not(.CodeMirror-line):not(.CodeMirror-line-like):not(.md-fences):not(.md-met
     padding: 0;
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid #c6d5e3;
+    border: 1px solid #dcdfe4;
     background-color: var(--code-bg);
-    box-shadow: 0 2px 8px rgba(38, 61, 77, 0.06);
+    box-shadow: 0 2px 6px rgba(24, 34, 48, 0.04);
 }
 
 pre:not(.CodeMirror-line):not(.CodeMirror-line-like) > code {
@@ -305,14 +306,14 @@ pre:not(.CodeMirror-line):not(.CodeMirror-line-like) > code {
 .md-fences {
     background-color: var(--code-bg) !important;
     border-radius: 8px;
-    border: 1px solid #c6d5e3;
+    border: 1px solid #dcdfe4;
     padding: 0 0 0.65em 0;
     margin: 1.2em 0;
     font-family: var(--font-mono);
     font-size: 0.92em;
     line-height: 1.7;
     color: #26323f;
-    box-shadow: 0 2px 8px rgba(38, 61, 77, 0.06);
+    box-shadow: 0 2px 6px rgba(24, 34, 48, 0.04);
 }
 
 .md-fences .CodeMirror-wrap {
@@ -357,7 +358,7 @@ pre:not(.CodeMirror-line):not(.CodeMirror-line-like) > code {
     display: block;
     padding: 7px 14px;
     background: var(--code-header-bg);
-    border-bottom: 1px solid #cfdbe6;
+    border-bottom: 1px solid #e1e4e8;
     border-radius: 7px 7px 0 0;
 }
 
@@ -367,9 +368,9 @@ pre:not(.CodeMirror-line):not(.CodeMirror-line-like) > code {
     display: block;
     padding: 6px 14px;
     background: var(--code-header-bg);
-    border-bottom: 1px solid #cfdbe6;
+    border-bottom: 1px solid #e1e4e8;
     border-radius: 7px 7px 0 0;
-    color: #5b6e80;
+    color: #636f7c;
     font-family: var(--font-mono);
     font-size: 0.78em;
     font-weight: 500;
@@ -394,11 +395,11 @@ pre:not(.CodeMirror-line):not(.CodeMirror-line-like) > code {
     color: #157a3c;
 }
 
-/* Comments: upright (no blurry CJK faux-italic) + crisp WCAG AA+ slate-blue */
+/* Comments: upright (no blurry CJK faux-italic) + crisp WCAG AA+ slate */
 .cm-s-inner .cm-comment,
 .cm-s-inner.cm-comment,
 .cm-comment {
-    color: #4f6274 !important;
+    color: #54636f !important;
     font-style: normal !important;
 }
 
@@ -523,7 +524,7 @@ pre .CodeMirror-linenumber {
 
 .CodeMirror-gutters {
     background-color: transparent;
-    border-right: 1px solid #d5e0ea;
+    border-right: 1px solid #e2e5e9;
 }
 
 /* Cursor */
@@ -573,7 +574,7 @@ pre .CodeMirror-linenumber {
 .highlight .cm,
 .highlight .ch,
 .highlight .cs {
-    color: #4f6274 !important;
+    color: #54636f !important;
     font-style: normal !important;
 }
 
@@ -947,7 +948,7 @@ dd {
 }
 
 .outline-item-active {
-    background-color: #dce7f2;
+    background-color: #e4edf6;
     color: var(--link-color);
     font-weight: 500;
 }
@@ -1039,7 +1040,7 @@ kbd > kbd {
 
 /* ===== YAML Front Matter ===== */
 #write pre.md-meta-block {
-    background-color: #eaf0f5;
+    background-color: #f3f4f5;
     border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 1em 1.4em;
@@ -1047,9 +1048,9 @@ kbd > kbd {
     margin-top: 0 !important;
     font-family: var(--font-mono);
     font-size: 0.86em;
-    color: #4f6274;
+    color: #54636f;
     line-height: 1.7;
-    box-shadow: 0 1px 4px rgba(38, 61, 77, 0.05);
+    box-shadow: 0 1px 4px rgba(24, 34, 48, 0.04);
     white-space: pre;
     overflow-x: auto;
 }
@@ -1131,10 +1132,10 @@ kbd > kbd {
 /* ===== Code Block: Copy Button & Language Tooltip ===== */
 .md-fences-advanced .md-fences-copy-btn,
 .code-tooltip .btn {
-    background-color: #e4ecf3;
-    border: 1px solid #c6d5e3;
+    background-color: #eff1f3;
+    border: 1px solid #dcdfe4;
     border-radius: 4px;
-    color: #4b5c6d;
+    color: #525f6d;
     font-size: 0.78em;
     padding: 3px 8px;
     cursor: pointer;
@@ -1143,25 +1144,25 @@ kbd > kbd {
 
 .md-fences-advanced .md-fences-copy-btn:hover,
 .code-tooltip .btn:hover {
-    background-color: #d5e2ee;
+    background-color: #e4e7eb;
     color: #16202e;
 }
 
 .code-tooltip {
-    background-color: #edf2f6;
-    border: 1px solid #c6d5e3;
+    background-color: #f5f6f7;
+    border: 1px solid #dcdfe4;
     border-radius: 6px;
-    box-shadow: 0 2px 8px rgba(38, 61, 77, 0.08);
+    box-shadow: 0 2px 8px rgba(24, 34, 48, 0.07);
 }
 
 .code-tooltip input {
-    border: 1px solid #c6d5e3;
+    border: 1px solid #dcdfe4;
     border-radius: 4px;
     padding: 4px 8px;
     font-family: var(--font-mono);
     font-size: 0.85em;
     color: var(--text-color);
-    background: #f8fafc;
+    background: #fcfcfb;
     outline: none;
 }
 
