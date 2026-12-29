@@ -326,6 +326,8 @@ pre:not(.CodeMirror-line):not(.CodeMirror-line-like) > code {
     border-radius: 8px;
     display: block;
     overflow-x: auto;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
 }
 
 /* md-fences for Typora */
@@ -340,6 +342,8 @@ pre:not(.CodeMirror-line):not(.CodeMirror-line-like) > code {
     line-height: 1.7;
     color: #d3dce6;
     box-shadow: 0 4px 14px var(--shadow-dark);
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
 }
 
 .md-fences .CodeMirror-wrap {
@@ -354,6 +358,8 @@ pre:not(.CodeMirror-line):not(.CodeMirror-line-like) > code {
     background-color: var(--code-bg) !important;
     color: #d3dce6;
     font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
 }
 
 .md-fences .CodeMirror-lines {
