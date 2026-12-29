@@ -1,0 +1,1196 @@
+/*
+ * Inkwell Blue Pro — Soft Eye-Friendly Light Edition
+ *
+ * Derivative Typora theme based on:
+ * - Inkwell Blue by WisperZ (https://github.com/WisperZ/typora-theme-inkwell-blue, MIT License)
+ * - Original Inkwell by toxic-19 (https://github.com/toxic-19/typora-theme-inkwell, MIT License)
+ *
+ * Bundled font:
+ * - JetBrains Mono (https://github.com/JetBrains/JetBrainsMono, SIL Open Font License 1.1)
+ *
+ * Key enhancements:
+ * 1. Eye-friendly soft mist-paper background (#f3f6f8) replacing glaring pure white.
+ * 2. Fixed CodeMirror per-line <pre> border/shadow artifact causing visual dizziness.
+ * 3. Fixed CJK fallback in code blocks (Noto Sans SC / Microsoft YaHei UI instead of SimSun)
+ *    and upgraded comments to upright, high-contrast slate-blue (#4f6274).
+ */
+
+@font-face {
+    font-family: "JetBrains Mono Embedded";
+    src:
+        local("JetBrains Mono"),
+        url("./inkwell-blue-pro/JetBrainsMono-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    /* ===== Typora UI Variables ===== */
+    --bg-color: #f3f6f8;
+    --side-bar-bg-color: #eaf0f4;
+    --text-color: #2f3b46;
+    --control-text-color: #4b5a68;
+    --control-text-hover-color: #16202e;
+    --item-hover-bg-color: #dfe8f0;
+    --item-hover-text-color: #16202e;
+    --active-file-bg-color: #dce7f2;
+    --active-file-text-color: #1d4e89;
+    --active-file-border-color: #3b82c4;
+    --primary-color: #3b82c4;
+    --select-text-bg-color: #cce0f5;
+    --search-select-bg-color: #f59e0b;
+    --window-border: 1px solid #d5dfe8;
+    --rawblock-edit-panel-bd: #e5ecf2;
+
+    /* ===== Color System ===== */
+    --heading-color: #16202e;
+    --heading-secondary: #243547;
+    --link-color: #2f74b5;
+    --link-hover: #1d5791;
+    --border-color: #d5dfe8;
+    --border-light: #e2eaf1;
+    --code-bg: #e9eff4;
+    --code-header-bg: #dfe8f0;
+    --code-inline-bg: #e4ecf3;
+    --code-text: #b82248;
+    --blockquote-bg: #ebf1f6;
+    --blockquote-border: #6b8cae;
+    --blockquote-text: #475868;
+    --table-header-bg: #e3ebf2;
+    --table-odd-bg: #f7f9fb;
+    --table-stripe-bg: #ebf1f6;
+    --table-hover-bg: #dde8f1;
+    --table-border: #8fa3b5;
+    --mark-bg: #f8ebc2;
+    --selection-bg: #cce0f5;
+    --meta-color: #6c7d8e;
+    --hr-color: #c5d1dc;
+    --shadow-light: rgba(38, 61, 77, 0.05);
+
+    /* ===== Typography ===== */
+    /* 英文/数字优先等宽编程字体；中文清晰回退到系统黑体，避免代码注释掉回宋体 */
+    --font-sans: "JetBrains Mono Embedded", "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    --font-mono: "JetBrains Mono Embedded", "Cascadia Mono", "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", "Consolas", monospace;
+    --font-size-base: 15px;
+    --line-height: 1.75;
+}
+
+/* ===== Base Layout ===== */
+html {
+    font-size: var(--font-size-base);
+    background-color: var(--bg-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: var(--line-height);
+}
+
+#write {
+    width: calc(100% - 4rem) !important;
+    max-width: 1200px !important;
+    padding: 2em clamp(1.5em, 3vw, 3em);
+    margin: 0 auto !important;
+    box-sizing: border-box;
+    background-color: transparent;
+}
+
+/* ===== Headings ===== */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--heading-color);
+    font-weight: 600;
+    line-height: 1.35;
+    margin-top: 1.8em;
+    margin-bottom: 0.65em;
+    position: relative;
+}
+
+h1 {
+    font-size: 2em;
+    font-weight: 700;
+    margin-top: 1.2em;
+    padding-bottom: 0.35em;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--heading-color);
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.55em;
+    font-weight: 650;
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--heading-secondary);
+}
+
+h3 {
+    font-size: 1.3em;
+    color: var(--heading-secondary);
+}
+
+h4 {
+    font-size: 1.12em;
+    color: var(--heading-secondary);
+}
+
+h5 {
+    font-size: 1em;
+    color: #4f6070;
+}
+
+h6 {
+    font-size: 0.92em;
+    color: #607283;
+    font-weight: 500;
+}
+
+/* Heading hover effect */
+h1:hover::after,
+h2:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: var(--link-color);
+    border-radius: 1px;
+}
+
+/* ===== Paragraphs & Text ===== */
+p {
+    margin: 0 0 1em 0;
+    line-height: var(--line-height);
+}
+
+strong {
+    font-weight: 600;
+    color: #1f2b38;
+}
+
+em {
+    font-style: italic;
+}
+
+del {
+    color: #8294a6;
+    text-decoration: line-through;
+}
+
+mark {
+    background-color: var(--mark-bg);
+    padding: 0.15em 0.35em;
+    border-radius: 3px;
+    color: #6b5300;
+}
+
+/* ===== Links ===== */
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+a:hover {
+    color: var(--link-hover);
+    border-bottom-color: var(--link-hover);
+}
+
+/* ===== Lists ===== */
+ul, ol {
+    margin: 0 0 1em 0;
+    padding-left: 1.8em;
+}
+
+li {
+    margin-bottom: 0.35em;
+    line-height: 1.7;
+}
+
+li > p {
+    margin-bottom: 0.4em;
+}
+
+ul ul, ol ol, ul ol, ol ul {
+    margin-top: 0.3em;
+    margin-bottom: 0.3em;
+}
+
+ul > li::marker {
+    color: #7c91a6;
+}
+
+ol > li::marker {
+    color: var(--heading-secondary);
+    font-weight: 500;
+}
+
+/* Task list */
+.task-list-item {
+    list-style: none;
+    margin-left: -1.5em;
+    padding-left: 0;
+}
+
+.task-list-item input[type="checkbox"] {
+    margin-right: 0.5em;
+    vertical-align: middle;
+    accent-color: var(--link-color);
+}
+
+/* ===== Blockquotes ===== */
+blockquote {
+    margin: 1em 0;
+    padding: 0.8em 1.2em;
+    border-left: 4px solid var(--blockquote-border);
+    background-color: var(--blockquote-bg);
+    border-radius: 0 6px 6px 0;
+    color: var(--blockquote-text);
+}
+
+blockquote p {
+    margin-bottom: 0.5em;
+}
+
+blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+blockquote blockquote {
+    margin-top: 0.6em;
+    border-left-color: #9cb2c9;
+}
+
+/* ===== Code (Inline & Fenced Blocks) ===== */
+code {
+    font-family: var(--font-mono);
+    font-size: 0.89em;
+    background-color: var(--code-inline-bg);
+    color: var(--code-text);
+    padding: 0.18em 0.45em;
+    border-radius: 4px;
+    font-weight: 400;
+}
+
+/* Scope standalone <pre> only — NEVER style CodeMirror line <pre> elements */
+pre:not(.CodeMirror-line):not(.CodeMirror-line-like):not(.md-fences):not(.md-meta-block) {
+    margin: 1.2em 0;
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #c6d5e3;
+    background-color: var(--code-bg);
+    box-shadow: 0 2px 8px rgba(38, 61, 77, 0.06);
+}
+
+pre:not(.CodeMirror-line):not(.CodeMirror-line-like) > code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background-color: var(--code-bg);
+    color: #26323f;
+    padding: 1.1em 1.4em;
+    line-height: 1.7;
+    border-radius: 8px;
+    display: block;
+    overflow-x: auto;
+}
+
+/* md-fences for Typora */
+.md-fences {
+    background-color: var(--code-bg) !important;
+    border-radius: 8px;
+    border: 1px solid #c6d5e3;
+    padding: 0 0 0.65em 0;
+    margin: 1.2em 0;
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    line-height: 1.7;
+    color: #26323f;
+    box-shadow: 0 2px 8px rgba(38, 61, 77, 0.06);
+}
+
+.md-fences .CodeMirror-wrap {
+    border-radius: 0 0 8px 8px;
+    background-color: var(--code-bg) !important;
+}
+
+.md-fences .CodeMirror,
+.md-fences .CodeMirror-scroll,
+.md-fences .CodeMirror-sizer,
+.md-fences .CodeMirror-gutters {
+    background-color: var(--code-bg) !important;
+    color: #26323f;
+    font-family: var(--font-mono);
+}
+
+.md-fences .CodeMirror-lines {
+    padding: 0.6em 0 0.25em 6px;
+}
+
+/* Critical fix: strip all box/border/shadow artifacts from CodeMirror per-line <pre> */
+.md-fences pre,
+.md-fences pre.CodeMirror-line,
+.md-fences pre.CodeMirror-line-like,
+.CodeMirror pre,
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    line-height: 1.7 !important;
+}
+
+.CodeMirror-sizer {
+    border-right: 0;
+}
+
+.md-fences::before {
+    content: '';
+    display: block;
+    padding: 7px 14px;
+    background: var(--code-header-bg);
+    border-bottom: 1px solid #cfdbe6;
+    border-radius: 7px 7px 0 0;
+}
+
+/* Code block language label */
+.md-fences[lang]::before {
+    content: attr(lang);
+    display: block;
+    padding: 6px 14px;
+    background: var(--code-header-bg);
+    border-bottom: 1px solid #cfdbe6;
+    border-radius: 7px 7px 0 0;
+    color: #5b6e80;
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ===== Syntax Highlighting (Soft Light, High-Clarity Comments) ===== */
+
+/* --- CodeMirror tokens (Typora native, scoped with .cm-s-inner for reliable precedence) --- */
+
+.cm-s-inner .cm-keyword,
+.cm-keyword {
+    color: #6d28d9;
+    font-weight: 500;
+}
+
+.cm-s-inner .cm-string,
+.cm-s-inner .cm-string-2,
+.cm-string,
+.cm-string-2 {
+    color: #157a3c;
+}
+
+/* Comments: upright (no blurry CJK faux-italic) + crisp WCAG AA+ slate-blue */
+.cm-s-inner .cm-comment,
+.cm-s-inner.cm-comment,
+.cm-comment {
+    color: #4f6274 !important;
+    font-style: normal !important;
+}
+
+.cm-s-inner .cm-number,
+.cm-number {
+    color: #b9410c;
+}
+
+.cm-s-inner .cm-operator,
+.cm-operator {
+    color: #0f766e;
+}
+
+.cm-s-inner .cm-def,
+.cm-s-inner .cm-meta,
+.cm-def,
+.cm-meta {
+    color: #1d4ed8;
+}
+
+.cm-s-inner .cm-variable,
+.cm-variable {
+    color: #26323f;
+}
+
+.cm-s-inner .cm-variable-2,
+.cm-variable-2 {
+    color: #9a4a0c;
+}
+
+.cm-s-inner .cm-variable-3,
+.cm-s-inner .cm-qualifier,
+.cm-variable-3,
+.cm-qualifier {
+    color: #0e7490;
+}
+
+.cm-s-inner .cm-type,
+.cm-type {
+    color: #0e7490;
+}
+
+.cm-s-inner .cm-builtin,
+.cm-builtin {
+    color: #0e7490;
+    font-weight: 500;
+}
+
+.cm-s-inner .cm-atom,
+.cm-atom {
+    color: #b9410c;
+    font-weight: 500;
+}
+
+.cm-s-inner .cm-tag,
+.cm-tag {
+    color: #be185d;
+}
+
+.cm-s-inner .cm-attribute,
+.cm-attribute {
+    color: #6d28d9;
+}
+
+.cm-s-inner .cm-bracket,
+.cm-s-inner .cm-punctuation,
+.cm-s-inner .cm-delimiter,
+.cm-bracket,
+.cm-punctuation,
+.cm-delimiter {
+    color: #526375;
+}
+
+.cm-s-inner .cm-header,
+.cm-header {
+    color: #16202e;
+    font-weight: 600;
+}
+
+.cm-s-inner .cm-link,
+.cm-link {
+    color: #2f74b5;
+    text-decoration: none;
+}
+
+.cm-s-inner .cm-url,
+.cm-url {
+    color: #64748b;
+}
+
+.cm-s-inner .cm-error,
+.cm-error {
+    color: #dc2626;
+    background-color: #fee2e2;
+    border-radius: 2px;
+}
+
+.cm-matchingbracket {
+    color: #6d28d9 !important;
+    background-color: #e6ddfa;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+/* Active line - keep clean without noisy bar */
+.CodeMirror-activeline-background,
+.CodeMirror-activeline-gutter {
+    background-color: transparent !important;
+}
+
+/* Line numbers */
+.CodeMirror-linenumber,
+.md-fences .CodeMirror-linenumber,
+pre .CodeMirror-linenumber {
+    color: #8ea1b3;
+    min-width: 2.6em;
+    padding-right: 0.9em;
+    text-align: right;
+    font-size: 0.85em;
+    user-select: none;
+}
+
+.CodeMirror-gutters {
+    background-color: transparent;
+    border-right: 1px solid #d5e0ea;
+}
+
+/* Cursor */
+.CodeMirror-cursor {
+    border-left-color: #2f74b5 !important;
+}
+
+/* Selection in code editor */
+.CodeMirror-selected {
+    background-color: #cce0f5 !important;
+}
+
+/* --- Generic highlighter tokens (Prism / highlight.js / Pygments fallback) --- */
+
+.token.keyword,
+.hljs-keyword,
+.highlight .k,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt { color: #6d28d9; font-weight: 500; }
+
+.token.string,
+.token.char,
+.hljs-string,
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sb,
+.highlight .sc,
+.highlight .sd,
+.highlight .se,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .sr,
+.highlight .ss { color: #157a3c; }
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata,
+.hljs-comment,
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .ch,
+.highlight .cs {
+    color: #4f6274 !important;
+    font-style: normal !important;
+}
+
+/* C/C++ preprocessor directives and header names */
+.md-fences[lang="c"] .cm-meta,
+.md-fences[lang="cpp"] .cm-meta,
+.md-fences[lang="c++"] .cm-meta,
+.md-fences[lang="h"] .cm-meta,
+.md-fences[lang="hpp"] .cm-meta {
+    color: #1d4ed8 !important;
+    font-style: normal !important;
+}
+
+.md-fences[lang="c"] .cm-string,
+.md-fences[lang="cpp"] .cm-string,
+.md-fences[lang="c++"] .cm-string,
+.md-fences[lang="h"] .cm-string,
+.md-fences[lang="hpp"] .cm-string {
+    color: #157a3c !important;
+    font-style: normal !important;
+}
+
+.highlight .cp,
+.token.directive,
+.token.directive-hash,
+.token.macro,
+.hljs-meta,
+.hljs-meta-keyword {
+    color: #1d4ed8 !important;
+    font-style: normal !important;
+}
+
+.highlight .cpf,
+.token.directive .token.string,
+.hljs-meta-string {
+    color: #157a3c !important;
+    font-style: normal !important;
+}
+
+.token.number,
+.token.boolean,
+.hljs-number,
+.hljs-literal,
+.highlight .m,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .il,
+.highlight .kc { color: #b9410c; }
+
+.token.function,
+.hljs-function,
+.hljs-title,
+.highlight .nf,
+.highlight .fm { color: #1d4ed8; }
+
+.token.operator,
+.hljs-operator,
+.highlight .o,
+.highlight .ow { color: #0f766e; }
+
+.token.class-name,
+.token.builtin,
+.hljs-class,
+.hljs-built_in,
+.highlight .nc,
+.highlight .ni,
+.highlight .nn { color: #0e7490; font-weight: 500; }
+
+.token.decorator,
+.token.annotation,
+.highlight .nd { color: #b45309; }
+
+.token.tag,
+.hljs-tag,
+.highlight .nt,
+.highlight .na { color: #be185d; }
+
+.token.attr-name,
+.hljs-attr,
+.highlight .na { color: #6d28d9; }
+
+.token.attr-value,
+.hljs-attr-value { color: #157a3c; }
+
+.token.punctuation,
+.hljs-punctuation,
+.highlight .p { color: #526375; }
+
+.token.regex,
+.hljs-regexp { color: #b9410c; }
+
+.token.variable,
+.hljs-variable,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi { color: #9a4a0c; }
+
+.token.property,
+.hljs-property { color: #26323f; }
+
+.token.parameter,
+.hljs-params,
+.highlight .bp { color: #26323f; }
+
+.token.selector,
+.hljs-selector-tag,
+.hljs-selector-class,
+.hljs-selector-id { color: #be185d; font-weight: 500; }
+
+.token.important,
+.hljs-emphasis { color: #6d28d9; font-weight: 600; }
+
+.token.inserted,
+.hljs-addition { color: #157a3c; background-color: #dcfce7; border-radius: 2px; }
+
+.token.deleted,
+.hljs-deletion { color: #dc2626; background-color: #fee2e2; border-radius: 2px; }
+
+.token.changed,
+.hljs-modified { color: #b45309; background-color: #fef3c7; border-radius: 2px; }
+
+/* Language-specific overrides */
+.cm-s-inner .cm-variable.cm-special,
+.cm-variable.cm-special { color: #0e7490; }
+
+.cm-s-inner .cm-property,
+.cm-property { color: #1d4ed8; }
+
+.cm-css-property { color: #0f766e; }
+.cm-css-value { color: #b9410c; }
+.cm-css-selector { color: #be185d; }
+.cm-shell-keyword { color: #6d28d9; }
+.cm-sql-keyword { color: #6d28d9; text-transform: uppercase; }
+.cm-diff-added { color: #157a3c; background-color: #dcfce7; }
+.cm-diff-removed { color: #dc2626; background-color: #fee2e2; }
+
+/* ===== Tables ===== */
+#write table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2em 0;
+    border: 2px solid var(--table-border) !important;
+    outline: 1px solid var(--table-border);
+    outline-offset: -1px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow:
+        0 8px 24px rgba(38, 61, 77, 0.08),
+        0 2px 6px rgba(38, 61, 77, 0.06);
+    font-size: 0.93em;
+}
+
+thead {
+    background-color: var(--table-header-bg);
+}
+
+#write table th {
+    padding: 0.75em 1em;
+    text-align: left;
+    font-weight: 600;
+    color: var(--heading-secondary);
+    border: 1px solid var(--table-border) !important;
+    border-bottom-width: 2px;
+    white-space: nowrap;
+}
+
+#write table td {
+    padding: 0.65em 1em;
+    border: 1px solid var(--table-border) !important;
+    color: var(--text-color);
+    vertical-align: top;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: var(--table-odd-bg);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--table-stripe-bg);
+}
+
+#write table tr:last-child td {
+    border-bottom: 1px solid var(--table-border) !important;
+}
+
+tbody tr:hover {
+    background-color: var(--table-hover-bg);
+}
+
+/* ===== Horizontal Rules ===== */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--hr-color), transparent);
+    margin: 2.5em 0;
+}
+
+/* ===== Images ===== */
+#write img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1em 0;
+    background-color: #f8fafc;
+    box-shadow:
+        0 10px 28px rgba(38, 61, 77, 0.10),
+        0 2px 7px rgba(38, 61, 77, 0.06);
+}
+
+img + em,
+figure figcaption {
+    display: block;
+    text-align: center;
+    font-size: 0.85em;
+    color: var(--meta-color);
+    margin-top: 0.5em;
+}
+
+/* ===== Footnotes ===== */
+.footnotes-area {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.88em;
+    color: var(--meta-color);
+}
+
+.footnotes-area ol {
+    padding-left: 1.5em;
+}
+
+sup.md-footnote {
+    color: var(--link-color);
+    font-size: 0.78em;
+}
+
+/* ===== Table of Contents ===== */
+.md-toc {
+    margin: 1.5em 0;
+    padding: 1em 1.5em;
+    background-color: var(--blockquote-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.md-toc-content {
+    padding-left: 0.5em;
+}
+
+.md-toc-item {
+    margin: 0.3em 0;
+}
+
+.md-toc-link {
+    color: var(--heading-secondary);
+    font-weight: 500;
+    border-bottom: none;
+}
+
+.md-toc-link:hover {
+    color: var(--link-color);
+}
+
+/* ===== Math (KaTeX) ===== */
+.md-math-block {
+    margin: 1.2em 0;
+    text-align: center;
+    font-size: 1.05em;
+}
+
+/* ===== Definition Lists ===== */
+dt {
+    font-weight: 600;
+    color: var(--heading-secondary);
+    margin-top: 0.8em;
+}
+
+dd {
+    margin-left: 1.5em;
+    margin-bottom: 0.5em;
+    color: var(--text-color);
+}
+
+/* ===== Selection ===== */
+::selection {
+    background-color: var(--selection-bg);
+    color: inherit;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #bac7d4;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #92a4b6;
+}
+
+/* ===== Print ===== */
+@media print {
+    html,
+    body {
+        font-size: 12pt;
+        background-color: #ffffff !important;
+    }
+
+    #write {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+    }
+
+    pre, blockquote, table {
+        page-break-inside: avoid;
+    }
+
+    img {
+        page-break-inside: avoid;
+    }
+
+    a {
+        color: var(--link-color);
+    }
+
+    a::after {
+        content: none !important;
+        display: none !important;
+    }
+}
+
+/* ===== Typora-Specific: Source Code Mode ===== */
+#typora-source {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    line-height: 1.65;
+    color: #364554;
+    background-color: var(--bg-color);
+}
+
+/* ===== Typora-Specific: Sidebar & Outline ===== */
+#typora-sidebar {
+    background-color: var(--side-bar-bg-color);
+    border-right: 1px solid var(--border-color);
+}
+
+.outline-item {
+    font-size: 0.88em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+}
+
+.outline-item:hover {
+    background-color: var(--item-hover-bg-color);
+}
+
+.outline-item-active {
+    background-color: #dce7f2;
+    color: var(--link-color);
+    font-weight: 500;
+}
+
+/* ===== Typora-Specific: Diagrams (Mermaid etc.) ===== */
+.md-diagram {
+    margin: 1.5em 0;
+    text-align: center;
+}
+
+/* ===== Transition / Animations ===== */
+h1, h2, h3, h4, h5, h6,
+a, blockquote, table {
+    transition: all 0.2s ease;
+}
+
+code, pre, .md-fences,
+.CodeMirror, .CodeMirror-line,
+.CodeMirror-code, .CodeMirror-sizer {
+    transition: none !important;
+}
+
+/* ===== Focus Mode ===== */
+#write.on-focus-mode .md-end-block:not(.md-focus),
+#write.on-focus-mode .md-end-block:not(.md-focus) .md-line {
+    opacity: 0.35;
+    transition: opacity 0.4s ease;
+}
+
+#write.on-focus-mode .md-end-block.md-focus,
+#write.on-focus-mode .md-end-block.md-focus .md-line {
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+#write.on-focus-mode .md-end-block.md-focus ~ .md-end-block {
+    opacity: 0.25;
+}
+
+#write.on-focus-mode h1:not(.md-focus),
+#write.on-focus-mode h2:not(.md-focus),
+#write.on-focus-mode h3:not(.md-focus) {
+    opacity: 0.45;
+}
+
+/* ===== Typewriter Mode ===== */
+#write.on-typewriter-mode .md-end-block:not(.md-focus) {
+    opacity: 0.45;
+    transition: opacity 0.35s ease;
+}
+
+#write.on-typewriter-mode .md-end-block.md-focus {
+    opacity: 1;
+    transition: opacity 0.15s ease;
+}
+
+.CodeMirror.cm-s-typora-default .CodeMirror-line {
+    opacity: 1;
+}
+
+/* ===== Keyboard Tag (<kbd>) ===== */
+kbd {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    line-height: 1;
+    color: var(--heading-secondary);
+    background-color: #f8fafc;
+    border: 1px solid #c5d1dc;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0.15em 0.45em;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+    white-space: nowrap;
+    vertical-align: baseline;
+}
+
+kbd + kbd {
+    margin-left: 0.15em;
+}
+
+kbd > kbd {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    background: none;
+    font-size: 1em;
+}
+
+/* ===== YAML Front Matter ===== */
+#write pre.md-meta-block {
+    background-color: #eaf0f5;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1em 1.4em;
+    margin-bottom: 1.8em;
+    margin-top: 0 !important;
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: #4f6274;
+    line-height: 1.7;
+    box-shadow: 0 1px 4px rgba(38, 61, 77, 0.05);
+    white-space: pre;
+    overflow-x: auto;
+}
+
+#write pre.md-meta-block .cm-meta-key,
+#write pre.md-meta-block .cm-tag,
+#write pre.md-meta-block .cm-atom {
+    color: #6d28d9;
+    font-weight: 500;
+}
+
+#write pre.md-meta-block .cm-meta-value,
+#write pre.md-meta-block .cm-string {
+    color: #157a3c;
+}
+
+#write pre.md-meta-block .cm-meta-delimiter,
+#write pre.md-meta-block .cm-hr {
+    color: #9aaabb;
+}
+
+#write pre.md-meta-block .cm-variable {
+    color: #26323f;
+}
+
+#write pre.md-meta-block .cm-number {
+    color: #b9410c;
+}
+
+#write pre.md-meta-block .cm-keyword {
+    color: #6d28d9;
+    font-weight: 500;
+}
+
+#write pre.md-meta-block .cm-comment {
+    color: #4f6274;
+    font-style: normal;
+}
+
+#write pre.md-meta-block.md-focus {
+    border-color: #9fb8d1;
+}
+
+.md-image > .md-meta {
+    color: var(--meta-color);
+    background: transparent;
+    border-radius: 3px;
+    padding: 2px 4px;
+    font-size: 0.9em;
+}
+
+/* ===== Search Highlight ===== */
+.md-search-hit {
+    background-color: #fde68a;
+    color: #6b5300;
+    border-radius: 2px;
+    padding: 0 1px;
+}
+
+.md-search-select,
+.md-search-hit.md-search-select {
+    background-color: #f59e0b;
+    color: #fff;
+    border-radius: 2px;
+}
+
+.cm-searching {
+    background-color: #fde68a !important;
+    color: #6b5300 !important;
+    border-radius: 2px;
+    padding: 1px 0;
+}
+
+.cm-searching.cm-search-select {
+    background-color: #f59e0b !important;
+    color: #fff !important;
+}
+
+/* ===== Code Block: Copy Button & Language Tooltip ===== */
+.md-fences-advanced .md-fences-copy-btn,
+.code-tooltip .btn {
+    background-color: #e4ecf3;
+    border: 1px solid #c6d5e3;
+    border-radius: 4px;
+    color: #4b5c6d;
+    font-size: 0.78em;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.md-fences-advanced .md-fences-copy-btn:hover,
+.code-tooltip .btn:hover {
+    background-color: #d5e2ee;
+    color: #16202e;
+}
+
+.code-tooltip {
+    background-color: #edf2f6;
+    border: 1px solid #c6d5e3;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(38, 61, 77, 0.08);
+}
+
+.code-tooltip input {
+    border: 1px solid #c6d5e3;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--text-color);
+    background: #f8fafc;
+    outline: none;
+}
+
+.code-tooltip input:focus {
+    border-color: var(--link-color);
+    box-shadow: 0 0 0 2px rgba(47, 116, 181, 0.18);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    #write {
+        width: 100% !important;
+        padding: 1.2em 1em;
+    }
+
+    h1 {
+        font-size: 1.6em;
+    }
+
+    h2 {
+        font-size: 1.35em;
+    }
+
+    #write table {
+        font-size: 0.85em;
+    }
+
+    #write table th,
+    #write table td {
+        padding: 0.5em 0.7em;
+    }
+}
